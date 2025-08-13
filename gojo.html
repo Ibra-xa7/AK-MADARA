@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ibrahim's Portfolio</title>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>AK MADARA Portfolio</title>
+      <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+      <link rel="shortcut icon" href="/Sung.jpg" type="image/x-icon">
+      <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+
+  <link rel="shortcut icon" href="/Sung.jpg" type="image/x-icon">
+
+  <script>
+    // Theme handling
+    function setTheme(theme) {
+      document.documentElement.classList.remove('light', 'dark');
+      document.documentElement.classList.add(theme);
+      localStorage.setItem('theme', theme);
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    // Load saved theme or default to light
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+
+    // Language Data
+    const langData = {
+      en: {
+        about: "About",
+        contact: "Contact",
+        welcome: "Welcome, Friend 👋",
+        intro: "I'm AK MADARA — Creator and gamer. Let's build something epic together!",
+        aboutMe: "About Me",
+        aboutText: "I'm a passionate creator and gamer, combining creativity with gaming skills to build exciting projects and unique experiences for others to enjoy.",
+        socialTitle: "Follow Me",
+        contactTitle: "Contact",
+        contactText: "Let’s connect! You can message me for collaborations",
+        emailBtn: "📧 Email Me"
+      },
+      ar: {
+        about: "من أنا",
+        contact: "اتصل بي",
+        welcome: "مرحباً يا صديقي 👋",
+        intro: "أنا AK MADARA — مبدع ولاعب. دعنا نصنع شيئاً رائعاً معاً!",
+        aboutMe: "نبذة عني",
+        aboutText: "أنا مبدع ولاعب شغوف، أدمج الإبداع مع مهارات الألعاب لصنع مشاريع ممتعة وتجارب فريدة ليستمتع بها الآخرون.",
+        socialTitle: "تابعني",
+        contactTitle: "اتصال",
+        contactText: "لنتواصل! يمكنك مراسلتي للتعاون",
+        emailBtn: "📧 أرسل لي بريد"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function switchLang() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const data = langData[currentLang];
+
+      document.getElementById('nav-about').innerText = data.about;
+      document.getElementById('nav-contact').innerText = data.contact;
+      document.getElementById('welcome-text').innerText = data.welcome;
+      document.getElementById('intro-text').innerText = data.intro;
+      document.getElementById('about-title').innerText = data.aboutMe;
+      document.getElementById('about-desc').innerText = data.aboutText;
+      document.getElementById('social-title').innerText = data.socialTitle;
+      document.getElementById('contact-title').innerText = data.contactTitle;
+      document.getElementById('contact-desc').innerText = data.contactText;
+      document.getElementById('email-btn').innerText = data.emailBtn;
+
+      document.documentElement.setAttribute('lang', currentLang);
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-white font-sans scroll-smooth transition-colors duration-300">
+
+  <!-- Header -->
+  <header class="bg-gray-200 dark:bg-gray-800 p-4 shadow-md sticky top-0 z-50 transition-colors duration-300">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-red-600">AK MADARA</h1>
+      <nav>
+        <ul class="flex space-x-6 items-center">
+          <li><a id="nav-about" href="#about" class="hover:text-red-400 transition">About</a></li>
+          <li><a id="nav-contact" href="#contact" class="hover:text-red-400 transition">Contact</a></li>
+          <li><button onclick="toggleTheme()" class="px-3 py-1 rounded bg-red-600 text-white hover:bg-red-500 transition">🌓</button></li>
+          <li><button onclick="switchLang()" class="px-3 py-1 rounded bg-gray-500 text-white hover:bg-gray-400 transition">🌐</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="text-center py-24 bg-white dark:bg-gray-900 transition-colors duration-300">
+    <h2 id="welcome-text" class="text-5xl font-extrabold text-red-500 mb-4">Welcome, Friend 👋</h2>
+    <p id="intro-text" class="text-gray-700 dark:text-gray-300 text-xl max-w-xl mx-auto">
+      I'm AK MADARA — Creator and gamer. Let's build something epic together!
+    </p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-gray-100 dark:bg-gray-800 transition-colors duration-300">
+    <div class="container mx-auto flex flex-col md:flex-row items-center px-4">
+      <div class="md:w-1/3 mb-6 md:mb-0">
+        <img src="/sung.jpg" alt="AK-madara Photo" class="rounded-full w-48 h-48 object-cover mx-auto border-4 border-red-500">
+      </div>
+      <div class="md:w-2/3 text-center md:text-left md:pl-10">
+        <h3 id="about-title" class="text-3xl text-red-500 font-bold mb-4">About Me</h3>
+        <p id="about-desc" class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          I'm a passionate creator and gamer, combining creativity with gaming skills to build exciting projects and unique experiences for others to enjoy.
+        </p>
+      </div>
+    </div>
+
+    <!-- Social Media Section -->
+    <div class="mt-10 text-center">
+      <h4 id="social-title" class="text-2xl text-red-500 font-bold mb-4">Follow Me</h4>
+      <div class="flex justify-center space-x-4">
+        <a href="https://www.youtube.com/@aktsk_madara" target="_blank" class="px-4 py-2 bg-red-600 hover:bg-red-500 rounded text-white transition">YouTube</a>
+        <a href="https://www.instagram.com/aktsk_madara" target="_blank" class="px-4 py-2 bg-red-600 hover:bg-red-500 rounded text-white transition">Instagram</a>
+        <a href="https://www.tiktok.com/@aktsk_madara" target="_blank" class="px-4 py-2 bg-red-600 hover:bg-red-500 rounded text-white transition">TikTok</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-gray-100 dark:bg-gray-800 transition-colors duration-300">
+    <div class="container mx-auto text-center px-4">
+      <h3 id="contact-title" class="text-3xl text-red-500 font-bold mb-6">Contact</h3>
+      <p id="contact-desc" class="text-gray-700 dark:text-gray-300 mb-6">Let’s connect! You can message me for collaborations</p>
+      <a id="email-btn" href="mailto:akmadara299@gmail.com" class="inline-block bg-red-600 hover:bg-red-500 px-6 py-3 rounded-full font-semibold transition duration-200">📧 Email Me</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-200 dark:bg-gray-900 text-center py-6 transition-colors duration-300">
+    <p class="text-gray-600 dark:text-gray-500">&copy; 2025 MADARA Portfolio</p>
+  </footer>
+
+</body>
+</html>
